@@ -1,0 +1,23 @@
+{
+  "name": "sngular-test",
+  "description": "Webcomponent sngular-test following open-wc recommendations",
+  "license": "MIT",
+  "author": "sngular-test",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "analyze": "cem analyze --litelement",
+    "start": "web-dev-server",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "lit": "^3.1.4"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.10.3",
+    "@web/dev-server": "^0.4.6",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.5"
+  },
+  "customElements": "custom-elements.json"
+}
