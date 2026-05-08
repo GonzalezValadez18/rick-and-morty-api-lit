@@ -1,9 +1,10 @@
-import { LitElement, html, css } from "lit";
+import { html } from "lit";
 import { store } from "../../store/store.js";
+import { BaseComponent } from "../base.js";
 
 import styles from "./character-card.styles.js";
 
-class CharacterCard extends LitElement {
+class CharacterCard extends BaseComponent {
   static styles = styles;
 
   static properties = {
@@ -11,13 +12,6 @@ class CharacterCard extends LitElement {
     favoriteMode: { type: Boolean },
   };
 
-  connectedCallback() {
-    super.connectedCallback();
-
-    store.addEventListener("change", () => {
-      this.requestUpdate();
-    });
-  }
   render() {
     const character = this.character;
 

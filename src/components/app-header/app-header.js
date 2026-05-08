@@ -1,23 +1,11 @@
-import { LitElement, html, css } from "lit";
+import { html } from "lit";
 import { store } from "../../store/store.js";
+import { BaseComponent } from "../base.js";
 
 import styles from "./app-header.styles.js";
 
-class AppHeader extends LitElement {
+class AppHeader extends BaseComponent {
   static styles = styles;
-
-  connectedCallback() {
-    super.connectedCallback();
-
-    store.addEventListener("change", () => {
-      this.requestUpdate();
-    });
-  }
-  disconnectedCallback() {
-    store.removeEventListener("change");
-
-    super.disconnectedCallback();
-  }
 
   render() {
     return html`

@@ -1,24 +1,13 @@
-import { LitElement, html, css } from "lit";
+import { html } from "lit";
 import { store } from "../../store/store.js";
+import { BaseComponent } from "../base.js";
+
 import "../character-card/character-card.js";
 
 import styles from "./list.styles.js";
 
-class CharacterList extends LitElement {
+class CharacterList extends BaseComponent {
   static styles = styles;
-  connectedCallback() {
-    super.connectedCallback();
-
-    store.addEventListener("change", () => {
-      this.requestUpdate();
-    });
-  }
-
-  disconnectedCallback() {
-    store.removeEventListener("change", this.handleStoreChange);
-
-    super.disconnectedCallback();
-  }
 
   render() {
     return html`
@@ -33,7 +22,7 @@ class CharacterList extends LitElement {
         <button
           class="page-btn"
           @click=${() => store.prevPage()}
-          ?disabled=${store.page === 1}
+          ?disabled=${store.page === 1 || store.loading}
         >
           ‹
         </button>
@@ -59,7 +48,7 @@ class CharacterList extends LitElement {
         <button
           class="page-btn"
           @click=${() => store.nextPage()}
-          ?disabled=${store.page === store.totalPages}
+          ?disabled=${store.page === store.totalPages || store.loading}
         >
           ›
         </button>

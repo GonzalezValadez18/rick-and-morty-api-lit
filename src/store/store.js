@@ -23,7 +23,6 @@ class Store extends EventTarget {
   }
 
   async fetchCharacters() {
-    this.searchTimeout = setTimeout(async () => {
       // obtener personajes por pagina segun la navegacion
       let url = `https://rickandmortyapi.com/api/character?page=${this.page}`;
 
@@ -56,7 +55,6 @@ class Store extends EventTarget {
       } catch (error) {
         console.error(error);
       }
-    }, 350);
   }
 
   // cambiar búsqueda
@@ -70,7 +68,6 @@ class Store extends EventTarget {
   async nextPage() {
     if (this.page < this.totalPages) {
       this.page++;
-
       await this.fetchCharacters();
     }
   }

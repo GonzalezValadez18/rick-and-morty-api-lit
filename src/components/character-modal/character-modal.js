@@ -1,23 +1,12 @@
 import { LitElement, html, css } from "lit";
 import { store } from "../../store/store.js";
+import { BaseComponent } from "../base.js";
 
 import styles from "./character-modal.styles.js";
 
-class CharacterModal extends LitElement {
+class CharacterModal extends BaseComponent {
   static styles = styles;
 
-  connectedCallback() {
-    super.connectedCallback();
-
-    store.addEventListener("change", () => {
-      this.requestUpdate();
-    });
-  }
-  disconnectedCallback() {
-    store.removeEventListener("change");
-
-    super.disconnectedCallback();
-  }
   render() {
     const character = store.selectedCharacter;
 

@@ -10,19 +10,24 @@ import styles from "./home.styles.js";
 
 class SngularTest extends LitElement {
   static styles = styles;
+  constructor() {
+    super();
+
+    this.handleStoreChange = () => {
+      this.requestUpdate();
+    };
+  }
 
   connectedCallback() {
     super.connectedCallback();
 
-    store.addEventListener("change", () => {
-      this.requestUpdate();
-    });
+    store.addEventListener("change", this.handleStoreChange);
 
     store.fetchCharacters();
   }
 
   disconnectedCallback() {
-    store.removeEventListener("change");
+    store.removeEventListener("change", this.handleStoreChange);
 
     super.disconnectedCallback();
   }
