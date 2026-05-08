@@ -1,16 +1,10 @@
 import { html } from "lit";
-import { store } from "../../store/store.js";
 import { BaseComponent } from "../base.js";
 
 import styles from "./character-card.styles.js";
 
 class CharacterCard extends BaseComponent {
   static styles = styles;
-
-  static properties = {
-    character: { type: Object },
-    favoriteMode: { type: Boolean },
-  };
 
   render() {
     const character = this.character;
@@ -20,14 +14,14 @@ class CharacterCard extends BaseComponent {
         <img
           src=${character.image}
           alt=${character.name}
-          @click=${() => store.openModal(character)}
+          @click=${() => this.store.openModal(character)}
         />
 
         <h3>${character.name}</h3>
 
         <button
-          class="favorite-btn ${store.isFavorite(character) ? "active" : ""}"
-          @click=${() => store.toggleFavorite(character)}
+          class="favorite-btn ${this.store.isFavorite(character) ? "active" : ""}"
+          @click=${() => this.store.toggleFavorite(character)}
         >
           ★
         </button>

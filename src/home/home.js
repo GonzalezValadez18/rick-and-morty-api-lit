@@ -1,5 +1,4 @@
 import { LitElement, html, css } from "lit";
-import { store } from "../store/store.js";
 import { BaseComponent } from "../components/base.js";
 
 import "../components/app-header/app-header.js";
@@ -14,7 +13,7 @@ class SngularTest extends BaseComponent {
   connectedCallback() {
     super.connectedCallback();
 
-    store.fetchCharacters();
+    this.store.fetchCharacters();
   }
 
   render() {
@@ -22,7 +21,7 @@ class SngularTest extends BaseComponent {
       <div class="container">
         <app-header></app-header>
 
-        ${store.view === "home"
+        ${this.store.view === "home"
           ? html`<character-list></character-list>`
           : html`<favorites-list></favorites-list>`}
 

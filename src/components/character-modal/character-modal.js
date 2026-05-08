@@ -1,5 +1,4 @@
 import { LitElement, html, css } from "lit";
-import { store } from "../../store/store.js";
 import { BaseComponent } from "../base.js";
 
 import styles from "./character-modal.styles.js";
@@ -8,12 +7,12 @@ class CharacterModal extends BaseComponent {
   static styles = styles;
 
   render() {
-    const character = store.selectedCharacter;
+    const character = this.store.selectedCharacter;
 
     if (!character) return null;
 
     return html`
-      <div class="background" @click=${() => store.closeModal()}>
+      <div class="background" @click=${() => this.store.closeModal()}>
         <div class="modal" @click=${(e) => e.stopPropagation()}>
           <img src=${character.image} alt=${character.name} />
           <h2>${character.name}</h2>
@@ -27,7 +26,7 @@ class CharacterModal extends BaseComponent {
           </article>
           <p class="location"><b>Ubicación:</b> ${character.location.name}</p>
 
-          <button @click=${() => store.closeModal()}>
+          <button @click=${() => this.store.closeModal()}>
             <strong>CERRAR ✖</strong>
           </button>
         </div>

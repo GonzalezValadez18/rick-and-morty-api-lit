@@ -1,5 +1,4 @@
 import { html } from "lit";
-import { store } from "../../store/store.js";
 import { BaseComponent } from "../base.js";
 
 import "../character-card/character-card.js";
@@ -12,7 +11,7 @@ class CharacterList extends BaseComponent {
   render() {
     return html`
       <div class="grid">
-        ${store.characters.map(
+        ${this.store.characters.map(
           (character) => html`
             <character-card .character=${character}></character-card>
           `,
@@ -21,23 +20,23 @@ class CharacterList extends BaseComponent {
       <div class="pagination">
         <button
           class="page-btn"
-          @click=${() => store.prevPage()}
-          ?disabled=${store.page === 1 || store.loading}
+          @click=${() => this.store.prevPage()}
+          ?disabled=${this.store.page === 1}
         >
           ‹
         </button>
 
         ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
-          const page = Math.floor((store.page - 1) / 10) * 10 + num;
+          const page = Math.floor((this.store.page - 1) / 10) * 10 + num;
 
-          if (page > store.totalPages) return "";
+          if (page > this.store.totalPages) return "";
 
           return html`
             <button
-              class="page-btn ${store.page === page ? "active" : ""}"
+              class="page-btn ${this.store.page === page ? "active" : ""}"
               @click=${() => {
-                store.page = page;
-                store.fetchCharacters();
+                this.store.page = page;
+                this.store.fetchCharacters();
               }}
             >
               ${page}
@@ -47,8 +46,8 @@ class CharacterList extends BaseComponent {
 
         <button
           class="page-btn"
-          @click=${() => store.nextPage()}
-          ?disabled=${store.page === store.totalPages || store.loading}
+          @click=${() => this.store.nextPage()}
+          ?disabled=${this.store.page === this.store.totalPages}
         >
           ›
         </button>

@@ -1,5 +1,4 @@
 import { html } from "lit";
-import { store } from "../../store/store.js";
 import { BaseComponent } from "../base.js";
 
 import "../character-card/character-card.js";
@@ -10,10 +9,10 @@ class FavoritesList extends BaseComponent {
   static styles = styles;
 
   render() {
-    const favorites = store.getPaginatedFavorites();
+    const favorites = this.store.getPaginatedFavorites();
 
     return html`
-      ${store.favorites.length === 0
+      ${this.store.favorites.length === 0
         ? html`<p>No hay favoritos todavía.</p>`
         : html`
             <div class="grid">
@@ -30,26 +29,26 @@ class FavoritesList extends BaseComponent {
             <div class="pagination">
               <button
                 class="page-btn"
-                @click=${() => store.prevFavoritesPage()}
-                ?disabled=${store.favoritesPage === 1}
+                @click=${() => this.store.prevFavoritesPage()}
+                ?disabled=${this.store.favoritesPage === 1}
               >
                 ‹
               </button>
 
               ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
                 const page =
-                  Math.floor((store.favoritesPage - 1) / 10) * 10 + num;
+                  Math.floor((this.store.favoritesPage - 1) / 10) * 10 + num;
 
-                if (page > store.getFavoriteTotalPages()) return "";
+                if (page > this.store.getFavoriteTotalPages()) return "";
 
                 return html`
                   <button
-                    class="page-btn ${store.favoritesPage === page
+                    class="page-btn ${this.store.favoritesPage === page
                       ? "active"
                       : ""}"
                     @click=${() => {
-                      store.favoritesPage = page;
-                      store.notify();
+                      this.store.favoritesPage = page;
+                      this.store.notify();
                     }}
                   >
                     ${page}
@@ -59,9 +58,9 @@ class FavoritesList extends BaseComponent {
 
               <button
                 class="page-btn"
-                @click=${() => store.nextFavoritesPage()}
-                ?disabled=${store.favoritesPage ===
-                store.getFavoriteTotalPages()}
+                @click=${() => this.store.nextFavoritesPage()}
+                ?disabled=${this.store.favoritesPage ===
+                this.store.getFavoriteTotalPages()}
               >
                 >
               </button>

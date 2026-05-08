@@ -1,5 +1,4 @@
 import { html } from "lit";
-import { store } from "../../store/store.js";
 import { BaseComponent } from "../base.js";
 
 import styles from "./app-header.styles.js";
@@ -10,7 +9,7 @@ class AppHeader extends BaseComponent {
   render() {
     return html`
       <header>
-        ${store.view === "home"
+        ${this.store.view === "home"
           ? html` <p class="title">Wubba lubba dub dub!</p>
               <p class="subtitle">
                 Base de datos de personajes de Rick y Morty
@@ -18,26 +17,26 @@ class AppHeader extends BaseComponent {
           : html`<p class="title">Mis Favoritos</p>`}
 
         <nav>
-          ${store.view === "home"
+          ${this.store.view === "home"
             ? html`
                 <article class="container-search">
                   <input
                     type="text"
                     placeholder="Buscar personaje..."
-                    .value=${store.search}
-                    @input=${(e) => store.setSearch(e.target.value)}
+                    .value=${this.store.search}
+                    @input=${(e) => this.store.setSearch(e.target.value)}
                   />
                   <img src="/assets/lupa.webp" alt="Buscar" />
                 </article>
 
-                <button class="btns" @click=${() => store.setView("favorites")}>
+                <button class="btns" @click=${() => this.store.setView("favorites")}>
                   Mis favoritos
                   <img src="/assets/favorites.webp" alt="Ir a favoritos" />
                 </button>
               `
             : "favorites"
               ? html`
-                  <button class="btns" @click=${() => store.setView("home")}>
+                  <button class="btns" @click=${() => this.store.setView("home")}>
                     <img src="/assets/home.webp" alt="Ir a favoritos" />
                     Volver
                   </button>
