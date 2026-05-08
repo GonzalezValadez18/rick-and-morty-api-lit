@@ -1,5 +1,6 @@
 import { LitElement, html, css } from "lit";
 import { store } from "../store/store.js";
+import { BaseComponent } from "../components/base.js";
 
 import "../components/app-header/app-header.js";
 import "../components/list/character-list.js";
@@ -8,28 +9,12 @@ import "../components/character-modal/character-modal.js";
 
 import styles from "./home.styles.js";
 
-class SngularTest extends LitElement {
+class SngularTest extends BaseComponent {
   static styles = styles;
-  constructor() {
-    super();
-
-    this.handleStoreChange = () => {
-      this.requestUpdate();
-    };
-  }
-
   connectedCallback() {
     super.connectedCallback();
 
-    store.addEventListener("change", this.handleStoreChange);
-
     store.fetchCharacters();
-  }
-
-  disconnectedCallback() {
-    store.removeEventListener("change", this.handleStoreChange);
-
-    super.disconnectedCallback();
   }
 
   render() {
