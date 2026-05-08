@@ -42,11 +42,8 @@ class Store extends EventTarget {
           this.notify();
           return;
         }
-        console.log(res);
         
         const data = await res.json();
-
-        console.log(data);
 
         this.characters = data.results;
         this.totalPages = data.info.pages;

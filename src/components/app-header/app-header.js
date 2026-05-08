@@ -29,14 +29,20 @@ class AppHeader extends BaseComponent {
                   <img src="/assets/lupa.webp" alt="Buscar" />
                 </article>
 
-                <button class="btns" @click=${() => this.store.setView("favorites")}>
+                <button
+                  class="btns"
+                  @click=${() => this.store.setView("favorites")}
+                >
                   Mis favoritos
                   <img src="/assets/favorites.webp" alt="Ir a favoritos" />
                 </button>
               `
-            : "favorites"
+            : this.store.view === "favorites"
               ? html`
-                  <button class="btns" @click=${() => this.store.setView("home")}>
+                  <button
+                    class="btns"
+                    @click=${() => this.store.setView("home")}
+                  >
                     <img src="/assets/home.webp" alt="Ir a favoritos" />
                     Volver
                   </button>
