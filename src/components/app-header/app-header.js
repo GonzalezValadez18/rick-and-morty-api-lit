@@ -13,6 +13,11 @@ class AppHeader extends LitElement {
       this.requestUpdate();
     });
   }
+  disconnectedCallback() {
+    store.removeEventListener("change");
+
+    super.disconnectedCallback();
+  }
 
   render() {
     return html`

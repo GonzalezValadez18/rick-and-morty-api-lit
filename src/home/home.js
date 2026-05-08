@@ -19,7 +19,12 @@ class SngularTest extends LitElement {
     });
 
     store.fetchCharacters();
+  }
 
+  disconnectedCallback() {
+    store.removeEventListener("change");
+
+    super.disconnectedCallback();
   }
 
   render() {

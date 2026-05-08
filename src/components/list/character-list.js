@@ -14,9 +14,14 @@ class CharacterList extends LitElement {
     });
   }
 
+  disconnectedCallback() {
+    store.removeEventListener("change", this.handleStoreChange);
+
+    super.disconnectedCallback();
+  }
+
   render() {
     return html`
-
       <div class="grid">
         ${store.characters.map(
           (character) => html`

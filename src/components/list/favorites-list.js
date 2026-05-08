@@ -14,12 +14,15 @@ class FavoritesList extends LitElement {
       this.requestUpdate();
     });
   }
+  disconnectedCallback() {
+    store.removeEventListener("change");
+    super.disconnectedCallback();
+  }
 
   render() {
     const favorites = store.getPaginatedFavorites();
 
     return html`
-
       ${store.favorites.length === 0
         ? html`<p>No hay favoritos todavía.</p>`
         : html`

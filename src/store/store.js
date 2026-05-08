@@ -23,36 +23,39 @@ class Store extends EventTarget {
   }
 
   async fetchCharacters() {
-    // obtener personajes por pagina segun la navegacion
+    clearTimeout(this.searchTimeout);
 
-    let url = `https://rickandmortyapi.com/api/character?page=${this.page}`;
+    this.searchTimeout = setTimeout(async () => {
+      // obtener personajes por pagina segun la navegacion
+      let url = `https://rickandmortyapi.com/api/character?page=${this.page}`;
 
-    // busqueda general en toda la api
-    if (this.search !== "") {
-      url = `https://rickandmortyapi.com/api/character?page=${this.page}&name=${this.search}`;
-    }
-
-    try {
-      const res = await fetch(url);
-
-      // si no encuentra resultados
-      if (!res.ok) {
-        this.characters = [];
-        this.totalPages = 1;
-
-        this.notify();
-        return;
+      // busqueda general en toda la api
+      if (this.search !== "") {
+        url = `https://rickandmortyapi.com/api/character?page=${this.page}&name=${this.search}`;
       }
 
-      const data = await res.json();
+      try {
+        const res = await fetch(url);
 
-      this.characters = data.results;
-      this.totalPages = data.info.pages;
+        // si no encuentra resultados
+        if (!res.ok) {
+          this.characters = [];
+          this.totalPages = 1;
 
-      this.notify();
-    } catch (error) {
-      console.error(error);
-    }
+          this.notify();
+          return;
+        }
+
+        const data = await res.json();
+
+        this.characters = data.results;
+        this.totalPages = data.info.pages;
+
+        this.notify();
+      } catch (error) {
+        console.error(error);
+      }
+    }, 350);
   }
 
   // cambiar búsqueda
@@ -114,7 +117,7 @@ class Store extends EventTarget {
   //
   toggleFavorite(character) {
     //preguntamos si algun personaje de favoritos coincide con el personaje que se selecciono
-    const exists = this.favorites.some((fav) => fav.id === character.id);
+    const exists = this.isFavorite(character);
 
     if (exists) {
       //dejamos todos mesnos el personaje actual mas bien seleccionado
@@ -136,12 +139,12 @@ class Store extends EventTarget {
   //funciones del modal
   openModal(character) {
     this.selectedCharacter = character;
-
+    document.body.style.overflow = "hidden";
     this.notify();
   }
   closeModal() {
     this.selectedCharacter = null;
-
+    document.body.style.overflow = "auto";
     this.notify();
   }
 }

@@ -13,6 +13,11 @@ class CharacterModal extends LitElement {
       this.requestUpdate();
     });
   }
+  disconnectedCallback() {
+    store.removeEventListener("change");
+
+    super.disconnectedCallback();
+  }
   render() {
     const character = store.selectedCharacter;
 
