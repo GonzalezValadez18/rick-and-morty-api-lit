@@ -23,35 +23,35 @@ class Store extends EventTarget {
   }
 
   async fetchCharacters() {
-      // obtener personajes por pagina segun la navegacion
-      let url = `https://rickandmortyapi.com/api/character?page=${this.page}`;
+    // obtener personajes por pagina segun la navegacion
+    let url = `https://rickandmortyapi.com/api/character?page=${this.page}`;
 
-      // busqueda general en toda la api
-      if (this.search !== "") {
-        url = `https://rickandmortyapi.com/api/character?page=${this.page}&name=${this.search}`;
-      }
+    // busqueda general en toda la api
+    if (this.search !== "") {
+      url = `https://rickandmortyapi.com/api/character?page=${this.page}&name=${this.search}`;
+    }
 
-      try {
-        const res = await fetch(url);
+    try {
+      const res = await fetch(url);
 
-        // si no encuentra resultados
-        if (!res.ok) {
-          this.characters = [];
-          this.totalPages = 1;
-
-          this.notify();
-          return;
-        }
-        
-        const data = await res.json();
-
-        this.characters = data.results;
-        this.totalPages = data.info.pages;
+      // si no encuentra resultados
+      if (!res.ok) {
+        this.characters = [];
+        this.totalPages = 1;
 
         this.notify();
-      } catch (error) {
-        console.error(error);
+        return;
       }
+
+      const data = await res.json();
+
+      this.characters = data.results;
+      this.totalPages = data.info.pages;
+
+      this.notify();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   // cambiar búsqueda
@@ -71,7 +71,6 @@ class Store extends EventTarget {
   async prevPage() {
     if (this.page > 1) {
       this.page--;
-
       await this.fetchCharacters();
     }
   }
@@ -141,6 +140,12 @@ class Store extends EventTarget {
     this.selectedCharacter = null;
     document.body.style.overflow = "auto";
     this.notify();
+  }
+  topBehavior() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
 }
 
