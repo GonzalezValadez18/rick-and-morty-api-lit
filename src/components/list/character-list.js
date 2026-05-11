@@ -52,7 +52,7 @@ class CharacterList extends BaseComponent {
         <button
           class="page-btn"
           @click=${() => {
-        this.store.prevPage();
+        this.store.nextPage();
         this.store.topBehavior();
       }}
           ?disabled=${this.store.page === this.store.totalPages}
