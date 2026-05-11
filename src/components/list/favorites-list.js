@@ -17,57 +17,56 @@ class FavoritesList extends BaseComponent {
         : html`
             <div class="grid">
               ${favorites.map(
-          (character) => html`
+                (character) => html`
                   <character-card
                     .character=${character}
-                    .favoriteMode=${true}
                   ></character-card>
                 `,
-        )}
+              )}
             </div>
 
             <div class="pagination">
               <button
                 class="page-btn"
                 @click=${() => {
-            this.store.prevFavoritesPage();
-            this.store.topBehavior();
-          }}
+                  this.store.prevFavoritesPage();
+                  this.store.topBehavior();
+                }}
                 ?disabled=${this.store.favoritesPage === 1}
               >
                 ‹
               </button>
 
               ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
-            const page =
-              Math.floor((this.store.favoritesPage - 1) / 10) * 10 + num;
+                const page =
+                  Math.floor((this.store.favoritesPage - 1) / 10) * 10 + num;
 
-            if (page > this.store.getFavoriteTotalPages()) return "";
+                if (page > this.store.getFavoriteTotalPages()) return "";
 
-            return html`
+                return html`
                   <button
                     class="page-btn ${this.store.favoritesPage === page
-                ? "active"
-                : ""}"
+                      ? "active"
+                      : ""}"
                     @click=${() => {
-                this.store.favoritesPage = page;
-                this.store.topBehavior();
-                this.store.notify();
-              }}
+                      this.store.favoritesPage = page;
+                      this.store.topBehavior();
+                      this.store.notify();
+                    }}
                   >
                     ${page}
                   </button>
                 `;
-          })}
+              })}
 
               <button
                 class="page-btn"
                 @click=${() => {
-            this.store.nextFavoritesPage();
-            this.store.topBehavior();
-          }}
+                  this.store.nextFavoritesPage();
+                  this.store.topBehavior();
+                }}
                 ?disabled=${this.store.favoritesPage ===
-          this.store.getFavoriteTotalPages()}
+                this.store.getFavoriteTotalPages()}
               >
                 >
               </button>
