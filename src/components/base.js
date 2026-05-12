@@ -4,7 +4,7 @@ import { store } from "../store/store.js";
 export class BaseComponent extends LitElement {
   constructor() {
     super();
-    this.store = store;
+    this.store = store;    
 
     this.handleStoreChange = () => {
       this.requestUpdate();

@@ -83,7 +83,7 @@ class Store extends EventTarget {
   getPaginatedFavorites() {
     const start = (this.favoritesPage - 1) * this.favoritesPerPage;
     const end = start + this.favoritesPerPage;
-
+    
     return this.favorites.slice(start, end);
   }
 
