@@ -1,38 +1,59 @@
-import { LitElement, html, css } from "lit";
-import { BaseComponent } from "../base.js";
+import { LitElement, html } from "lit-element";
 
-import styles from "./character-modal.styles.js";
+import { styles } from "./character-modal.css";
 
-class CharacterModal extends BaseComponent {
-  static styles = styles;
+class CharacterModal extends LitElement {
+  constructor() {
+    super();
+
+    this.character = null;
+  }
+
+  static get is() {
+    return "character-modal";
+  }
+
+  static get properties() {
+    return {
+      character: { type: Object },
+    };
+  }
+
+  static get styles() {
+    return styles;
+  }
+
+  closeModal() {
+    this.dispatchEvent(
+      new CustomEvent("close-modal", {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
 
   render() {
-    const character = this.store.selectedCharacter;
-
-    if (!character) return null;
+    if (!this.character) return "";
 
     return html`
-      <div class="background" @click=${() => this.store.closeModal()}>
-        <div class="modal" @click=${(e) => e.stopPropagation()}>
-          <img src=${character.image} alt=${character.name} />
-          <h2>${character.name}</h2>
-          <article class="block">
-            <p class="status"><b>Estado:</b> ${character.status}</p>
-            <p class="gender"><b>Género:</b> ${character.gender}</p>
-          </article>
-          <article class="block">
-            <p class="species"><b>Especie:</b> ${character.species}</p>
-            <p class="origin"><b>Origen:</b> ${character.origin.name}</p>
-          </article>
-          <p class="location"><b>Ubicación:</b> ${character.location.name}</p>
+      <section class="overlay" @click=${this.closeModal}>
+        <article class="modal" @click=${(event) => event.stopPropagation()}>
+          <button class="close" @click=${this.closeModal}>CERRAR ✖</button>
 
-          <button @click=${() => this.store.closeModal()}>
-            <strong>CERRAR ✖</strong>
-          </button>
-        </div>
-      </div>
+          <img src="${this.character.image}" alt="${this.character.name}" />
+
+          <h2>${this.character.name}</h2>
+          <section class="info">
+            <p class="status"><strong>Status:</strong> ${this.character.status}</p>
+            <p class="species"><strong>Species:</strong> ${this.character.species}</p>
+            <p class="gender"><strong>Gender:</strong> ${this.character.gender}</p>
+            <p class="origin"><strong>Origin:</strong> ${this.character.origin}</p>
+            <p class="location"><strong>Location:</strong> ${this.character.location}</p>
+          </section>
+        </article>
+      </section>
     `;
   }
 }
 
-customElements.define("character-modal", CharacterModal);
+customElements.define(CharacterModal.is, CharacterModal);

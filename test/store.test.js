@@ -1,39 +1,53 @@
-import { describe, it, expect } from "vitest";
-import { store } from "../src/store/store.js";
+import { describe, it, expect, beforeEach } from "vitest";
+import { listCharacters } from "../src/services/list-characters";
+import "../src/components/character-card/character-card";
 
-//Busca un personaje consulta api y 
-describe("search", () => {
-    it("busca personajes", async () => {
-      await store.setSearch("Morty");
 
-      expect(store.characters.length).toBeGreaterThan(0);
-    });
+describe("listCharacters", () => {
+  it("obtener la primera pagina de personajes", async () => {
+    const data = await listCharacters({ page: 1 });
+
+    expect(data.info.pages).toBeGreaterThan(0);
+    expect(data.results[0]).toHaveProperty("id");
+    expect(data.results[0]).toHaveProperty("name");
+  });
 });
-//Agregar o elimnar de favoritos con id y nombre
-describe("favorites", () => {
-  it("agrega un favorito", () => {
-    const character = {
-      id: 1,
-      name: "Rick",
-    };
 
-    store.favorites = [];
+describe("listCharacters", () => {
+  it("devuelve el conteo de personajes con las minimo 3 letras ingresadas", async () => {
+    const data = await listCharacters({ search: "Morty" });
 
-    store.toggleFavorite(character);
+    expect(data.results.length).toBeGreaterThan(0);
 
-    expect(store.favorites.length).toBe(1);
+    console.log(`Personajes encontrados: ${data.results.length}`);
+  });
+});
+
+
+describe("character-card favoritos", () => {
+  beforeEach(() => {
+    localStorage.clear();
   });
 
-  it("elimina un favorito", () => {
-    const character = {
-      id: 1,
-      name: "Rick",
+  it("agrega un personaje a favoritos", () => {
+    const card = document.createElement("character-card");
+
+    card.character = {
+      id: 2,
+      name: "Morty Smith",
+      image: "https://rickandmortyapi.com/api/character/avatar/2.jpeg",
     };
 
-    store.favorites = [character];
+    document.body.appendChild(card);
 
-    store.toggleFavorite(character);
+    card.toggleFavorite({
+      stopPropagation: () => {},
+    });
 
-    expect(store.favorites.length).toBe(0);
+    const favorites = JSON.parse(localStorage.getItem("favorites"));
+
+    expect(favorites.length).toBe(1);
+    expect(favorites[0].id).toBe(2);
+    expect(favorites[0].name).toBe("Morty Smith");
   });
 });

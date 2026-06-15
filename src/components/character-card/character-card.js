@@ -1,33 +1,88 @@
-import { html } from "lit";
-import { BaseComponent } from "../base.js";
+import { LitElement, html } from "lit-element";
 
-import styles from "./character-card.styles.js";
+import { styles } from "./character-card.css";
+import "../character-modal/character-modal";
 
-class CharacterCard extends BaseComponent {
-  static styles = styles;
+class CharacterCard extends LitElement {
+  constructor() {
+    super();
+
+    this.character = {};
+    this.showModal = false;
+  }
+
+  static get is() {
+    return "character-card";
+  }
+
+  static get properties() {
+    return {
+      character: { type: Object },
+      showModal: { type: Boolean },
+    };
+  }
+
+  static get styles() {
+    return styles;
+  }
+
+  get isFavorite() {
+    const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    return favorites.some((fav) => fav.id === this.character.id);
+  }
+
+  openCharacter() {
+    this.showModal = true;
+  }
+
+  closeModal() {
+    this.showModal = false;
+  }
+
+  toggleFavorite(event) {
+    event.stopPropagation();
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    const isFav = this.isFavorite;
+
+    if (isFav) {
+      favorites = favorites.filter((fav) => fav.id !== this.character.id);
+    } else {
+      favorites = [...favorites, this.character];
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+
+    this.requestUpdate();
+
+    this.dispatchEvent(
+      new CustomEvent("favorite-changed", {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
 
   render() {
-    const character = this.character;
-
     return html`
-      <div class="card">
-        <img
-          src=${character.image}
-          alt=${character.name}
-          @click=${() => this.store.openModal(character)}
-        />
+      <article class="card" @click=${this.openCharacter}>
+        <img src="${this.character.image}" alt="${this.character.name}" />
 
-        <h3>${character.name}</h3>
+        <div class="content">
+          <h3>${this.character.name}</h3>
 
-        <button
-          class="favorite-btn ${this.store.isFavorite(character) ? "active" : ""}"
-          @click=${() => this.store.toggleFavorite(character)}
-        >
-          ★
-        </button>
-      </div>
+          <button @click=${this.toggleFavorite}>
+            ${this.isFavorite ? "★" : "☆"}
+          </button>
+        </div>
+
+        <character-modal
+          .character=${this.showModal ? this.character : null}
+          @close-modal=${this.closeModal}
+        ></character-modal>
+      </article>
     `;
   }
 }
 
-customElements.define("character-card", CharacterCard);
+customElements.define(CharacterCard.is, CharacterCard);

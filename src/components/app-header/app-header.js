@@ -1,57 +1,86 @@
-import { html } from "lit";
-import { BaseComponent } from "../base.js";
+import { LitElement, html } from "lit-element";
 
-import styles from "./app-header.styles.js";
+import { styles } from "./app-header.css";
 
-class AppHeader extends BaseComponent {
-  static styles = styles;
+class AppHeader extends LitElement {
+  constructor() {
+    super();
+
+    this.currentView = "home";
+  }
+
+  static get is() {
+    return "app-header";
+  }
+
+  static get properties() {
+    return {
+      currentView: { type: String },
+    };
+  }
+
+  static get styles() {
+    return styles;
+  }
+
+  changeView(view) {
+    this.dispatchEvent(
+      new CustomEvent("change-view", {
+        detail: { view },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  searchCharacters(event) {
+    this.dispatchEvent(
+      new CustomEvent("search-characters", {
+        detail: {
+          search: event.target.value.trim(),
+        },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
 
   render() {
     return html`
-      <header>
-        ${this.store.view === "home"
-          ? html` <p class="title">Wubba lubba dub dub!</p>
-              <p class="subtitle">
-                Base de datos de personajes de Rick y Morty
-              </p>`
-          : html`<p class="title">Mis Favoritos</p>`}
-
-        <nav>
-          ${this.store.view === "home"
+      <header class="header">
+        <h1>Rick and Morty Api</h1>
+        <article class="content">
+          ${this.currentView === "home"
             ? html`
-                <article class="container-search">
-                  <input
-                    type="text"
-                    placeholder="Buscar personaje..."
-                    .value=${this.store.search}
-                    @input=${(e) => this.store.setSearch(e.target.value)}
-                  />
-                  <img src="/assets/lupa.webp" alt="Buscar" />
-                </article>
-
-                <button
-                  class="btns"
-                  @click=${() => this.store.setView("favorites")}
-                >
-                  Mis favoritos
-                  <img src="/assets/favorites.webp" alt="Ir a favoritos" />
-                </button>
+                <input
+                  type="text"
+                  placeholder="Buscar personaje..."
+                  @input=${this.searchCharacters}
+                />
               `
-            : this.store.view === "favorites"
+            : ""}
+          <nav>
+            ${this.currentView === "home"
               ? html`
                   <button
-                    class="btns"
-                    @click=${() => this.store.setView("home")}
+                    class="favorites"
+                    @click=${() => this.changeView("favorites")}
                   >
-                    <img src="/assets/home.webp" alt="Ir a favoritos" />
-                    Volver
+                    <p>Mis Favoritos</p>
+                    <img src="/assets/favorites.webp" alt="Favoritos" />
                   </button>
                 `
-              : ""}
-        </nav>
+              : html`
+                  <button class="home" @click=${() => this.changeView("home")}>
+                    <img src="/assets/home.webp" alt="Home" />
+                    <p>Volver</p>
+                  </button>
+                `}
+          </nav>
+        </article>
       </header>
     `;
   }
 }
 
-customElements.define("app-header", AppHeader);
+customElements.define(AppHeader.is, AppHeader);
