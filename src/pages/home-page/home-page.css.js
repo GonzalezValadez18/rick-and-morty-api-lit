@@ -1,4 +1,4 @@
-import { css } from "lit-element";
+import { css } from "lit";
 
 export const styles = css`
   .page {
@@ -14,5 +14,4 @@ export const styles = css`
       border-radius: 15px;
     }
   }
-
 `;

@@ -1,4 +1,4 @@
-import { LitElement, html } from "lit-element";
+import { LitElement, html } from "lit";
 
 import { styles } from "./character-modal.css";
 
@@ -44,11 +44,21 @@ class CharacterModal extends LitElement {
 
           <h2>${this.character.name}</h2>
           <section class="info">
-            <p class="status"><strong>Status:</strong> ${this.character.status}</p>
-            <p class="species"><strong>Species:</strong> ${this.character.species}</p>
-            <p class="gender"><strong>Gender:</strong> ${this.character.gender}</p>
-            <p class="origin"><strong>Origin:</strong> ${this.character.origin}</p>
-            <p class="location"><strong>Location:</strong> ${this.character.location}</p>
+            <p class="status">
+              <strong>Status:</strong> ${this.character.status}
+            </p>
+            <p class="species">
+              <strong>Species:</strong> ${this.character.species}
+            </p>
+            <p class="gender">
+              <strong>Gender:</strong> ${this.character.gender}
+            </p>
+            <p class="origin">
+              <strong>Origin:</strong> ${this.character.origin}
+            </p>
+            <p class="location">
+              <strong>Location:</strong> ${this.character.location}
+            </p>
           </section>
         </article>
       </section>
